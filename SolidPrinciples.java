@@ -2,9 +2,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 //region DOMAIN
-// =========================
-// DOMAIN
-// =========================
 class Order {
 
     private final int id;
@@ -33,7 +30,6 @@ class Order {
 // =========================
 // S + I:
 // Small interfaces with one responsibility
-// =========================
 interface OrderRepository {
     void save(Order order);
 }
@@ -57,7 +53,6 @@ interface DiscountPolicy {
 // O + L:
 // New discount rules can be added without
 // changing OrderService
-// =========================
 class NoDiscountPolicy implements DiscountPolicy {
 
     @Override
@@ -86,9 +81,7 @@ class PercentageDiscountPolicy implements DiscountPolicy {
 
 // endregion
 
-// =========================
-// Concrete implementations
-// =========================
+// region Implementations
 class InMemoryOrderRepository implements OrderRepository {
 
     private final List<Order> orders = new ArrayList<>();
@@ -117,13 +110,13 @@ class EmailSender implements MessageSender {
         System.out.println(message);
     }
 }
+// endregion
 
 // region S + D
 // =========================
 // S + D:
 // OrderService handles the business flow
 // and depends on abstractions
-// =========================
 class OrderService {
 
     private final OrderRepository orderRepository;
